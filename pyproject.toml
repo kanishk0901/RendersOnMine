@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "rendersonmine"
 dynamic = ["version"]
-description = "Inspect ComfyUI workflows offline and compare recorded GPU settings, timings and VRAM peaks."
+description = "Inspect ComfyUI workflows offline and compare recorded GPU settings, timings and VRAM peaks. Standalone build and testing limited to Windows x64."
 readme = "README.md"
 requires-python = ">=3.12"
 keywords = ["comfyui", "gpu", "vram", "benchmark", "workflow"]

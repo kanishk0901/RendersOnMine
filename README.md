@@ -2,6 +2,8 @@
 
 Before downloading a checkpoint, inspect the saved workflow to see which models and nodes it references. Compare your GPU, VRAM and runtime settings with a recorded run. If the evidence is incomplete, RendersOnMine shows what is missing. Everything runs locally.
 
+**Platform** — The standalone app is built for Windows x64. Testing so far covers Windows x64 only.
+
 [Download for Windows](https://github.com/kanishk0901/RendersOnMine/releases/latest) | [Report a problem](https://github.com/kanishk0901/RendersOnMine/issues/new)
 
 ![RendersOnMine demo showing a Simulation / Similar only result with fp32 settings](RendersOnMine-demo.png)
