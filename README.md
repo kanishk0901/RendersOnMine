@@ -4,6 +4,8 @@ Before downloading a checkpoint, inspect the saved workflow to see which models 
 
 [Download for Windows](https://github.com/kanishk0901/RendersOnMine/releases/latest) | [Report a problem](https://github.com/kanishk0901/RendersOnMine/issues/new)
 
+![RendersOnMine demo showing a Simulation / Similar only result with fp32 settings](RendersOnMine-demo.png)
+
 The desktop app and CLI work offline. They never execute nodes, fetch models,
 detect hardware or upload data. Use Python 3.12 or later with Tk for the desktop.
 The CLI needs only the Python standard library.
