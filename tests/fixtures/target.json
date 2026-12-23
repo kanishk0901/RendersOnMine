@@ -1,0 +1,14 @@
+{
+  "gpu": "Demo GPU",
+  "vram": "8 GiB",
+  "ram": "32 GiB",
+  "backend": "cuda",
+  "precision": "fp16",
+  "quantization": "none",
+  "offload": "cpu",
+  "comfyui": "demo-1",
+  "torch": "demo-2",
+  "model_ids": {
+    "1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

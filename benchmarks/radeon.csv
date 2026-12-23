@@ -1,0 +1,8 @@
+task,rx6800_s,780m_s
+MiniMax H3 Q3_K_XL 640x384x56 6 steps,233.0,636.0
+MiniMax H3 Q2_K 768x448x56 6 steps,353.2,825.1
+Hunyuan3D-2mini mesh,102.3,171.7
+Qwen Image 2512 Q4_K_M 1216x640 20 steps,345.7,1093.2
+Qwen Image 2.1 INT8 1216x640 25 steps,104.7,208.8
+LTX 2.3 Q2_K 512x288x97 audio 8 steps,119.5,288.9
+LTX 2.5 Q3_K_S 512x288x97 audio 25 steps,290.2,784.5

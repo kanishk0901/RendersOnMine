@@ -1,0 +1,66 @@
+[
+  {
+    "source": "demo-1",
+    "synthetic": true,
+    "workflow_sha256": "148ec7b0a1a979fe21f83dac4a30595c6ebc42a06668f588c0e6c116f3939029",
+    "settings": {
+      "2.width": 512,
+      "2.height": 512,
+      "2.batch": 1,
+      "5.steps": 20,
+      "5.sampler": "euler",
+      "5.scheduler": "normal"
+    },
+    "config": {
+      "gpu": "Demo GPU",
+      "vram": "8 GiB",
+      "ram": "32 GiB",
+      "backend": "cuda",
+      "precision": "fp16",
+      "quantization": "none",
+      "offload": "cpu",
+      "comfyui": "demo-1",
+      "torch": "demo-2",
+      "model_ids": {
+        "1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "fresh": true,
+    "outcome": "success",
+    "peak_vram": "6880 MiB",
+    "method": "sampled device memory",
+    "seconds": 14.2
+  },
+  {
+    "source": "demo-2",
+    "synthetic": true,
+    "workflow_sha256": "148ec7b0a1a979fe21f83dac4a30595c6ebc42a06668f588c0e6c116f3939029",
+    "settings": {
+      "2.width": 512,
+      "2.height": 512,
+      "2.batch": 1,
+      "5.steps": 20,
+      "5.sampler": "euler",
+      "5.scheduler": "normal"
+    },
+    "config": {
+      "gpu": "Demo GPU Plus",
+      "vram": "12 GiB",
+      "ram": "32 GiB",
+      "backend": "cuda",
+      "precision": "fp16",
+      "quantization": "none",
+      "offload": "cpu",
+      "comfyui": "demo-1",
+      "torch": "demo-2",
+      "model_ids": {
+        "1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "fresh": true,
+    "outcome": "success",
+    "peak_vram": "7100 MiB",
+    "method": "sampled device memory",
+    "seconds": 10.3
+  }
+]
