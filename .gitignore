@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+local/
+*.json
+!tests/fixtures/*.json
+!benchmarks/b50.json
+!benchmarks/radeon.json
