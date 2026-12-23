@@ -1,6 +1,9 @@
-# RendersOnMine
+# RendersOnMine — ComfyUI workflow and GPU comparison
 
-Inspect a saved ComfyUI workflow and compare it with fresh runs you recorded.
+Before downloading a checkpoint, inspect the saved workflow to see which models and nodes it references. Compare your GPU, VRAM and runtime settings with a recorded run. If the evidence is incomplete, RendersOnMine shows what is missing. Everything runs locally.
+
+[Download for Windows](https://github.com/kanishk0901/RendersOnMine/releases/latest) | [Report a problem](https://github.com/kanishk0901/RendersOnMine/issues/new)
+
 The desktop app and CLI work offline. They never execute nodes, fetch models,
 detect hardware or upload data. Use Python 3.12 or later with Tk for the desktop.
 The CLI needs only the Python standard library.
@@ -96,6 +99,13 @@ replace `& $python` with `python3`. Tested with Python 3.12 and 3.15.
 ```
 
 ## Reading the evidence
+| Verdict | Meaning | Next step |
+| --- | --- | --- |
+| Observed success | A matching fresh run succeeded. | Review the run and settings; the result is not a guarantee. |
+| Observed failure | A matching fresh run failed. | Review the cause; a missing model does not establish a VRAM limit. |
+| Mixed evidence | Matching evidence has conflicting outcomes. | Inspect the source runs and their differences. |
+| Similar only | Related records differ from the target. | Review the differences and collect a matching fresh run. |
+| Unknown | There is insufficient evidence for an exact match. | Fill missing settings and add reviewed runs. |
 
 - **Observed success / failure** describes matching fresh runs. A missing
   model can cause failure without saying anything about VRAM.
