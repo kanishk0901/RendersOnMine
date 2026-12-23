@@ -5,7 +5,10 @@ from pathlib import Path
 
 from .workflow import read_json
 
-ROOT = Path(__file__).resolve().parent.parent / "benchmarks"
+PACKAGE = Path(__file__).resolve().parent
+ROOT = PACKAGE / "benchmarks"
+if not ROOT.is_dir():
+    ROOT = PACKAGE.parent / "benchmarks"
 
 
 def csv_rows(name):

@@ -1,6 +1,9 @@
 __pycache__/
 *.py[cod]
 .venv/
+dist/
+build/
+*.egg-info/
 local/
 *.json
 !tests/fixtures/*.json

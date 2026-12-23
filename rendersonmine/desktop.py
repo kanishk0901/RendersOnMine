@@ -6,6 +6,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 from tkinter.scrolledtext import ScrolledText
 
+from . import __version__
 from .benchmark import draft
 from .catalog import catalog, search
 from .match import FIELDS, card, compare, digest, normalize, template
@@ -14,7 +15,9 @@ from .workflow import inspect, read_json
 NAVY, INK, MUTED = "#142538", "#192e40", "#52687a"
 TEAL, BG, WHITE = "#006e62", "#eef3f5", "#ffffff"
 FONT = "Segoe UI"
-FIXTURES = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+if not FIXTURES.is_dir():
+    FIXTURES = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 LABELS = ("GPU model", "VRAM", "System RAM", "Backend", "Precision",
           "Quantization", "Offload", "ComfyUI revision", "PyTorch version")
 HINTS = {
@@ -123,7 +126,7 @@ class Desktop:
         self.graph, self.runs, self.ids = None, [], {}
         self.result = None
         self.demo = False
-        root.title("RendersOnMine")
+        root.title(f"RendersOnMine {__version__}")
         root.geometry("1120x755")
         root.minsize(980, 670)
         root.configure(bg=BG)

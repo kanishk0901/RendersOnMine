@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rendersonmine"
+dynamic = ["version"]
+description = "Inspect ComfyUI workflows offline and compare recorded GPU settings, timings and VRAM peaks."
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["comfyui", "gpu", "vram", "benchmark", "workflow"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/kanishk0901/RendersOnMine"
+Issues = "https://github.com/kanishk0901/RendersOnMine/issues"
+
+[project.scripts]
+rendersonmine = "rendersonmine.__main__:main"
+
+[project.gui-scripts]
+rendersonmine-desktop = "rendersonmine.desktop:launch"
+
+[tool.hatch.version]
+path = "rendersonmine/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rendersonmine"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"benchmarks" = "rendersonmine/benchmarks"
+"tests/fixtures" = "rendersonmine/fixtures"
+"README.md" = "rendersonmine/README.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["/rendersonmine", "/benchmarks", "/tests", "/README.md", "/RendersOnMine.cmd", "/windows_app.py", "/pyproject.toml"]

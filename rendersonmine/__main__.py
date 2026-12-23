@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .benchmark import draft, telemetry
 from .catalog import catalog, search
 from .match import FIELDS, card, compare, template
@@ -102,6 +103,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Inspect a saved ComfyUI 0.4 graph offline.")
+    parser.add_argument("--version", action="version", version=f"RendersOnMine {__version__}")
     parser.add_argument("workflow", nargs="?", type=Path, help="editor workflow JSON or local workflow folder")
     parser.add_argument("--catalog", nargs="?", const="", metavar="QUERY",
                         help="browse bundled public benchmarks, e.g. --catalog \"5060 wan\"")

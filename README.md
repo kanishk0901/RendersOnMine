@@ -5,7 +5,24 @@ The desktop app and CLI work offline. They never execute nodes, fetch models,
 detect hardware or upload data. Use Python 3.12 or later with Tk for the desktop.
 The CLI needs only the Python standard library.
 
-## Open the desktop app
+## Download v0.1.0
+
+Choose an asset on the [GitHub release page](https://github.com/kanishk0901/RendersOnMine/releases/tag/v0.1.0).
+
+- **Windows x64** — Open `RendersOnMine-0.1.0-windows-x64.exe` to start the desktop app.
+  The standalone executable includes Python and Tk. It is unsigned.
+- **Python 3.12 or newer** — Download the wheel. From the download folder run
+  `python -m pip install ./rendersonmine-0.1.0-py3-none-any.whl`.
+  Try `rendersonmine --catalog "5060 wan"` or `rendersonmine --desktop`.
+  The desktop command requires Tk.
+- **Source** — Extract `RendersOnMine-0.1.0-source.zip` to run the examples below.
+  Compare each download's SHA-256 against `SHA256SUMS.txt` using
+  `Get-FileHash -Algorithm SHA256 -LiteralPath 'filename'` in PowerShell.
+
+Comparison supports saved ComfyUI 0.4 image graphs. The public library
+provides reference measurements. Exact matches require reviewed run files.
+
+## Open the desktop app from source
 
 On Windows, double-click **RendersOnMine.cmd** in the extracted folder.
 Alternatively run `python -m rendersonmine --desktop` from this directory.
