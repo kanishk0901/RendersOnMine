@@ -1,0 +1,17 @@
+<svg class="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 125" aria-hidden="true">
+<defs><pattern id="fins" width="4" height="10" patternUnits="userSpaceOnUse"><rect width="4" height="10" fill="#232522"/><path d="M1 0v10" stroke="#88897f" stroke-width="1.1"/></pattern><g id="rotor"><circle r="29" fill="#1e2120" stroke="#86867d" stroke-width="1.1"/><path transform="rotate(0)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(32.72727272727273)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(65.45454545454545)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(98.18181818181819)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(130.9090909090909)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(163.63636363636363)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(196.36363636363637)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(229.0909090909091)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(261.8181818181818)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(294.54545454545456)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><path transform="rotate(327.27272727272725)" d="M-2-9 Q-1-19 12-23 C15-22 18-19 19-17 Q7-14 2-6Z" fill="#565953" stroke="#9c9e91" stroke-width=".55"/><circle r="9" fill="#2a2c2a" stroke="#76786e"/><circle r="6" fill="#41443f"/><path d="M-3 2 0-3M1 2 4-3" stroke="#ff7941" stroke-width="1.8"/></g></defs>
+<g transform="matrix(1 -.16 .16 .76 15 43)">
+<rect x="6" y="6" width="170" height="77" rx="8" fill="#201e18" opacity=".12"/>
+<path d="M-6-15H5V70H-3V-5H-10V-17Z" fill="#c9c8be" stroke="#4d514c" stroke-width="2"/>
+<path d="M0 3 13-9H160L174 3V69L160 80H0Z" fill="#45473f" stroke="#161816" stroke-width="2"/>
+<rect x="10" y="68" width="153" height="10" fill="url(#fins)"/>
+<path d="M15 80H95V85H15Z" fill="#d9a755"/><path d="M17 82H93" stroke="#674322" stroke-dasharray="1.3 1.8" stroke-width="4"/>
+<path d="M0 0H158L173 12V63L165 71H12L0 61Z" fill="#30332f" stroke="#151714" stroke-width="2"/>
+<path d="M6 1H74L85 12H19L6 27ZM165 67H103L93 57H154L170 41Z" fill="#4d5049"/>
+<path d="M77 0H96L86 14Z M76 70H99L87 54Z" fill="#db5827"/>
+<g transform="translate(46 35)"><use href="#rotor" class="blades"/></g>
+<g transform="translate(127 35)"><use href="#rotor" class="blades"/></g>
+<path d="M5-2 15-8H157L165-2Z" fill="url(#fins)"/>
+<path d="M49-3H127" stroke="#ff783c" stroke-width="3"/>
+<path stroke="#96988c" stroke-width="2" d="M7 8h3M159 12h3M13 63h3M159 61h3M86 34h2"/>
+</g></svg>

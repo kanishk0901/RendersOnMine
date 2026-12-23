@@ -3,7 +3,8 @@
 import sys
 import tkinter as tk
 
-from rendersonmine.desktop import Desktop, launch
+from rendersonmine.desktop import Desktop, launch as advanced
+from rendersonmine.studio import launch
 from rendersonmine.catalog import catalog, search
 
 
@@ -20,7 +21,7 @@ def smoke_test():
         if app.result["verdict"] != "Similar only":
             raise RuntimeError("Live comparison failed")
         rows = list(catalog())
-        if len(rows) != 3115 or len(list(search(rows, "5060 wan"))) != 6:
+        if len(rows) != 4231 or len(list(search(rows, "5060 wan"))) != 6:
             raise RuntimeError("Bundled benchmark library failed")
     finally:
         root.destroy()
@@ -29,5 +30,8 @@ def smoke_test():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
         smoke_test()
+        launch(smoke=True)
+    elif sys.argv[1:] == ["--advanced"]:
+        advanced()
     else:
         launch()

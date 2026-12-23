@@ -12,8 +12,8 @@ from .catalog import catalog, search
 from .match import FIELDS, card, compare, digest, normalize, template
 from .workflow import inspect, read_json
 
-NAVY, INK, MUTED = "#142538", "#192e40", "#52687a"
-TEAL, BG, WHITE = "#006e62", "#eef3f5", "#ffffff"
+NAVY, INK, MUTED = "#282a25", "#24251e", "#63645b"
+TEAL, BG, WHITE = "#bf431a", "#f7f6f2", "#ffffff"
 FONT = "Segoe UI"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 if not FIXTURES.is_dir():
@@ -36,8 +36,8 @@ def text(parent, value, size=10, color=INK, bold=False, **kwargs):
 
 def button(parent, value, action, primary=False):
     return tk.Button(parent, text=value, command=action, relief="flat", bd=0, cursor="hand2",
-                     font=(FONT, 10, "bold"), bg=TEAL if primary else "#e5edf1",
-                     activebackground="#c8e8e3", fg=WHITE if primary else INK, padx=13, pady=7)
+                     font=(FONT, 10, "bold"), bg=TEAL if primary else "#eeeae1",
+                     activebackground="#f6d0b6", fg=WHITE if primary else INK, padx=13, pady=7)
 
 
 def choose(title):
@@ -60,7 +60,7 @@ def header(root, title, subtitle):
     bar = tk.Frame(root, bg=NAVY, padx=22, pady=13)
     bar.pack(fill="x")
     text(bar, title, 16, WHITE, True).pack(side="left")
-    text(bar, subtitle, 10, "#a5dcd4").pack(side="left", padx=18)
+    text(bar, subtitle, 10, "#ffc09d").pack(side="left", padx=18)
     return bar
 
 
@@ -69,7 +69,7 @@ def open_catalog(root):
     win = tk.Toplevel(root, bg=BG)
     win.title("Public benchmarks  •  RendersOnMine")
     win.geometry("1040x640")
-    header(win, "Benchmark library", "REFERENCE ONLY    /    Public data never changes your verdict")
+    header(win, "Benchmark library", "REFERENCE ONLY    /    Exact comparison uses your reviewed runs only")
     bar = tk.Frame(win, bg=BG)
     bar.pack(fill="x", padx=18, pady=14)
     text(bar, "Filter", bold=True).pack(side="left")
@@ -94,7 +94,7 @@ def open_catalog(root):
     scroll.pack(side="right", fill="y")
     table.configure(yscrollcommand=scroll.set)
     table.pack(fill="both", expand=True)
-    table.tag_configure("odd", background="#eff6f7")
+    table.tag_configure("odd", background="#faf9f4")
     visible = []
 
     def redraw(*_):
@@ -126,7 +126,7 @@ class Desktop:
         self.graph, self.runs, self.ids = None, [], {}
         self.result = None
         self.demo = False
-        root.title(f"RendersOnMine {__version__}")
+        root.title(f"RendersOnMine Advanced {__version__}")
         root.geometry("1120x755")
         root.minsize(980, 670)
         root.configure(bg=BG)
@@ -172,12 +172,12 @@ class Desktop:
         right.pack(fill="both", expand=True, padx=18, pady=16)
         box = tk.Frame(right, bg=NAVY, padx=18, pady=12)
         box.pack(fill="x")
-        self.filename = text(box, "NO WORKFLOW", 10, "#a5dcd4", True)
+        self.filename = text(box, "NO WORKFLOW", 10, "#ffc09d", True)
         self.filename.pack(fill="x")
         self.verdict = text(box, "Open a workflow to begin", 19, WHITE, True)
         self.verdict.pack(fill="x", pady=3)
         self.hint = text(box, "Choose a saved ComfyUI 0.4 graph, or try the fictional demo.", 10,
-                         "#dde9ef", wraplength=545, justify="left")
+                         "#efefe9", wraplength=545, justify="left")
         self.hint.pack(fill="x")
         actions = tk.Frame(right, bg=BG)
         actions.pack(fill="x", pady=12)

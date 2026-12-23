@@ -16,13 +16,25 @@ def csv_rows(name):
         yield from csv.DictReader(stream)
 
 
-def measurement(file, index, gpu, model, status, seconds, peak, unit, context):
+def measurement(file, index, gpu, model, status, seconds, peak, unit, context, **detail):
     return {"source": f"{file} #{index}", "gpu": gpu, "model": model, "status": status,
             "seconds": float(seconds) if seconds else None,
-            "peak": f"{float(peak):g} {unit}" if peak else None, "context": context}
+            "peak": f"{float(peak):g} {unit}" if peak else None, "context": context, **detail}
+
+
+def shape(r):
+    return {k: int(float(r[k])) for k in ("width", "height", "frames", "batch", "steps")
+            if r.get(k)}
 
 
 def catalog():
+    for i, r in enumerate(csv_rows("additional.csv"), 1):
+        note = " | ".join(filter(None, (r["task"], r["precision"], r["timing"],
+                                       r["peak_method"], r["context"])))
+        yield measurement("additional.csv", i, r["gpu"], r["model"], r["status"],
+                          r["seconds"], r["peak"], r["peak_unit"], note,
+                          detail={k: v for k, v in r.items() if v}, **shape(r))
+
     for i, r in enumerate(csv_rows("smeltcore.csv"), 1):
         if r["runtime"] != "comfyui":
             continue
@@ -35,14 +47,16 @@ def catalog():
                           r["peak_device_mib"], "MiB",
                           f'{r["session_id"]} run {r["run"]} | {size} | {r["quantization"]} | '
                           f'{r["steps"]} steps | cold start {r["cold_start"]} | '
-                          f'wall time, device peak sampled every {r["sample_ms"]} ms{caution}')
+                          f'wall time, device peak sampled every {r["sample_ms"]} ms{caution}',
+                          **shape(r), precision=r["quantization"], capacity=r["vram_total_mib"],
+                          exclude=bool(caution))
 
     for i, r in enumerate(csv_rows("arc.csv"), 1):
         size = "x".join(r[k] for k in ("width", "height", "frames") if r[k])
         yield measurement("arc.csv", i, r["gpu"], r["model"], r["status"], r["seconds"],
                           None, None, f'{r["file"]} sample {r["sample"]} | {r["task"]} | '
                           f'{size} | steps {r["steps"] or "unknown"} | {r["timing"]} | '
-                          f'{r["role"] or "role unknown"}')
+                          f'{r["role"] or "role unknown"}', **shape(r))
 
     for file in ("moss.csv", "moss-followup.csv"):
         for i, r in enumerate(csv_rows(file), 1):
@@ -81,12 +95,26 @@ def catalog():
                           r["error_type"] or r["status"], r["wall_s"], r["vram_peak_mib"], "MiB",
                           f'{r["suite"]} / {r["group"]} / {r["job"]} | {r["env"]} | '
                           f'{r["unet"]} {r["quant"]} | {size} | wall time, device peak (250 ms) | '
-                          f'cached nodes: {r["cached"] or "none listed"}')
+                          f'cached nodes: {r["cached"] or "none listed"}',
+                          **shape(dict(r, width=r["w"], height=r["h"])), artifact=r["unet"],
+                          exclude=bool(r["cached"]) or "synthetic" in r["unet"].lower()
+                          or r["workflow"] not in {"anima_t2i", "zimage_t2i", "flux_schnell_t2i",
+                                                  "wan5b_t2v", "wan14b_t2v", "ltx25_full", "minimax_full"})
+
+
+def search_text(row):
+    # Avoid accidental matches in long fractional timings, URLs and revision IDs.
+    d = row.get("detail", {})
+    values = [row[k] for k in ("gpu", "model", "status", "source", "peak", "context")]
+    values.extend((row.get("artifact"), d.get("series"), d.get("evidence"), d.get("attribution")))
+    if row.get("width"):
+        values.append(f"{row['width']}x{row['height']}")
+    return " ".join(str(v) for v in values if v).casefold()
 
 
 def search(rows, query):
     terms = query.casefold().split()
     for row in rows:
-        text = " ".join(str(v) for v in row.values()).casefold()
+        text = search_text(row)
         if all(term in text for term in terms):
             yield row

@@ -97,9 +97,9 @@ class PublishedDataTests(unittest.TestCase):
         cls.rows = list(catalog())
 
     def test_catalog_identity(self):
-        self.assertEqual(len(self.rows), 3115)
+        self.assertEqual(len(self.rows), 4231)
         self.assertEqual(len({r["source"] for r in self.rows}), len(self.rows))
-        self.assertEqual(len({r["gpu"] for r in self.rows}), 15)
+        self.assertEqual(len({r["gpu"] for r in self.rows}), 43)
         self.assertTrue(all("workflow_sha256" not in r for r in self.rows))
 
     def test_real_smeltcore_run_and_device_log(self):
@@ -121,7 +121,7 @@ class PublishedDataTests(unittest.TestCase):
         self.assertIn("absent", ltx[0]["context"])
 
     def test_radeon_and_krea(self):
-        self.assertEqual(len(list(search(self.rows, "radeon"))), 18)
+        self.assertEqual(len(list(search(self.rows, "radeon."))), 18)
         self.assertEqual(len(list(search(self.rows, "5090 krea"))), 20)
         a, b = search(self.rows, "music3_20s")
         self.assertEqual([a["seconds"], b["seconds"]], [178.2, 470.5])

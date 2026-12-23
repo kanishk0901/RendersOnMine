@@ -1,54 +1,43 @@
-# RendersOnMine — ComfyUI workflow and GPU comparison
+# RendersOnMine
 
-Before downloading a checkpoint, inspect the saved workflow to see which models and nodes it references. Compare your GPU, VRAM and runtime settings with a recorded run. If the evidence is incomplete, RendersOnMine shows what is missing. Everything runs locally.
+Check whether a ComfyUI model or saved workflow is likely to run on your GPU. Pick a model or drop a workflow JSON onto **Check**. RendersOnMine shows an estimate with the closest useful measurements and flags memory pressure.
 
-**Platform** — The standalone app is built for Windows x64. Testing so far covers Windows x64 only.
+**Platform** — The desktop build and testing cover Windows x64. The standalone app needs Microsoft Edge WebView2 Runtime. The Python CLI requires Python 3.12 or newer.
 
-[Download for Windows](https://github.com/kanishk0901/RendersOnMine/releases/latest) | [Report a problem](https://github.com/kanishk0901/RendersOnMine/issues/new)
+![RendersOnMine 0.2 showing the workflow drop area, example system and model shortcuts](RendersOnMine-demo.png)
 
-![RendersOnMine demo showing a Simulation / Similar only result with fp32 settings](RendersOnMine-demo.png)
+## Get version 0.2.0
 
-The desktop app and CLI work offline. They never execute nodes, fetch models,
-detect hardware or upload data. Use Python 3.12 or later with Tk for the desktop.
-The CLI needs only the Python standard library.
+- **Windows** — Open `RendersOnMine-0.2.0-windows-x64.exe`. The portable executable is unsigned. It bundles the app, Python, Tk and benchmarks. WebView2 is a system prerequisite.
+- **Python** — Install the wheel with `python -m pip install ./rendersonmine-0.2.0-py3-none-any.whl`. For the new Windows interface install the desktop extra with `python -m pip install "./rendersonmine-0.2.0-py3-none-any.whl[desktop]"`.
+- **Source** — Extract `RendersOnMine-0.2.0-source.zip` and run `python -m pip install ".[desktop]"`. Launch with `python -m rendersonmine --desktop` or double-click `RendersOnMine.cmd` on Windows. The CLI uses only the standard library.
+- [GitHub releases](https://github.com/kanishk0901/RendersOnMine/releases) list published builds. Compare the download with `SHA256SUMS.txt` using `Get-FileHash -Algorithm SHA256 -LiteralPath 'filename'` in PowerShell.
 
-## Download v0.1.0
+## Quick checks
 
-Choose an asset on the [GitHub release page](https://github.com/kanishk0901/RendersOnMine/releases/tag/v0.1.0).
+**Check** lets you try a model even before downloading weights. Use **All models** to specify precision, width, height, batch size or frames. A saved ComfyUI 0.4 editor JSON up to 8 MiB can supply the checkpoint name and latent dimensions. Recognition uses the file name. Unknown checkpoints, custom loaders and extra nodes may require a manual model check. API prompt exports and v1 graphs are unsupported. Choosing a model manually starts a model-only estimate.
 
-- **Windows x64** — Open `RendersOnMine-0.1.0-windows-x64.exe` to start the desktop app.
-  The standalone executable includes Python and Tk. It is unsigned.
-- **Python 3.12 or newer** — Download the wheel. From the download folder run
-  `python -m pip install ./rendersonmine-0.1.0-py3-none-any.whl`.
-  Try `rendersonmine --catalog "5060 wan"` or `rendersonmine --desktop`.
-  The desktop command requires Tk.
-- **Source** — Extract `RendersOnMine-0.1.0-source.zip` to run the examples below.
-  Compare each download's SHA-256 against `SHA256SUMS.txt` using
-  `Get-FileHash -Algorithm SHA256 -LiteralPath 'filename'` in PowerShell.
+**System** shows the CPU, logical processors, OS, installed and available RAM, fixed drive space and detected graphics adapters. Windows reads dedicated VRAM through DXGI and uses NVIDIA SMI when available for free VRAM and driver version. Review the selected GPU, override it if needed, or choose **Detect again** to clear overrides. Changes last for this session. The app does not scan your model folders, execute nodes or send files or hardware readings to a service.
 
-Comparison supports saved ComfyUI 0.4 image graphs. The public library
-provides reference measurements. Exact matches require reviewed run files.
+**Benchmarks** searches 4,231 records offline. Try `4060 laptop`, `5060 wan` or `3050 OutOfMemoryError`. Select a row for details and provenance. Filter to new records, community posts, failures or measured peaks. Hide stress repeats to remove 540 repeated batches.
 
-## Open the desktop app from source
+**Advanced** opens the original Tk editor. Use **Try demo** for a fictional example. Enter a machine profile and model hashes, add reviewed runs, import benchmark telemetry or save a sharing card. Save work before closing the editor. The advanced verdict only uses the reviewed runs you supply.
 
-On Windows, double-click **RendersOnMine.cmd** in the extracted folder.
-Alternatively run `python -m rendersonmine --desktop` from this directory.
+## How the estimate works
 
-- **Try demo** loads a fictional workflow. Change precision from fp16 to fp32
-  to see why the recorded runs move to Similar only.
-- **Benchmark library** searches 3,115 public records offline. Try
-  `5060 wan`, `3050 OutOfMemoryError`, `B50 zimage` or `Radeon 780M`.
-  Select a result for timing scope and source. The library works without a workflow.
-- **Open workflow** lists dependencies. Enter a machine profile and model
-  hashes. **Add run files** opens reviewed arrays. **Record run** starts
-  with the target values, which you must check against the actual run.
-  **Import benchmark** starts with telemetry from a Comfy-Org extension
-  export. Confirm the graph, outcome and cache state before adding a run.
-- Save profiles and runs before closing or switching workflows. The app
-  keeps them in memory and only saves to new files. **Preview sharing card**
-  shows the exact public fields before writing a local copy.
+- The quick check looks for successful runs and memory failures in the same model family and GPU vendor. If provided, precision and batch must match. Unknown batch is treated as one. The requested pixel count must be 75–130% of the measured count and frames 80–125% of the measured length.
+- It excludes stress repeats, multi-GPU results, quality warnings, unrelated failures and incomplete, cached or synthetic GGUF tests flagged by the importer. It keeps the highest peak per source, GPU and outcome. It prefers the same GPU, then cards within 25% of reported capacity, then other cards from the same vendor.
+- A recorded peak above 90% of your VRAM or a matching memory failure prompts caution. If all matching success peaks exceed capacity by over 5%, the result warns that the job is likely too large. A reported system RAM peak above installed memory also triggers a warning. A comparable successful logged test on a card with similar or lower capacity can support an estimate without a peak. Limited evidence stays inconclusive.
+- A fit estimate is a starting point. The CPU and disk readings are informational. Exact driver support, offload settings, third-party nodes, weights and file sizes are not verified. Memory methods vary. A peak is an observation, not a minimum requirement.
 
-## Try it in PowerShell
+```powershell
+python -m rendersonmine --system
+python -m rendersonmine --check "FLUX.1 Schnell"
+python -m rendersonmine workflow.json --check --json
+python -m rendersonmine --advanced
+```
+
+## Advanced comparison in PowerShell
 
 From this folder, set `$python` to your Python executable. For example, with
 a per-user Python 3.12 installation, run
@@ -155,11 +144,26 @@ and the highest successful variant peak, and excludes variants with failures.
 ## Public measurements and attribution
 
 The library counts records, including summaries, errors and partial jobs.
-15 GPU labels include separately named B50 variants. The data is unevenly
+Version 0.2 adds 1,116 rows in [additional.csv](benchmarks/additional.csv).
+Each carries a source URL, row or test location, contributor and terms field.
+The additions include 699 run logs, 363 test reports, 42 forum observations,
+eight issue reports and four summaries. 540 are repeated stress batches.
+An empty field means no usable measurement. Batch timings cover the entire
+batch. Failure duration and shared configuration peaks have separate fields.
+Community observations are self-reported. Check upstream terms before reuse.
+
+Key additions include [RTX 3090 image batches](https://github.com/Esequiel378/gpu-unlock-3090-results/tree/6b15050ce732e4e59dbb1ec4c789d50d910874fc/results)
+by Esequiel378, selected and normalized under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+[Thefrizzy1's test suite](https://github.com/Thefrizzy1/The_frizzy1-Workflows/blob/2216c065f2bfe92b8bb0210206f32681f852225f/docs/BENCHMARKS.md)
+and [community FLUX reports](https://www.reddit.com/r/StableDiffusion/comments/1epnb8i/).
+
+
+43 GPU labels include separately named B50 variants. The data is unevenly
 distributed. The RTX 3050 Laptop alone accounts for 2,482 rows. Do not pool
 process and device memory, warm and cold times, or reported GB and GiB.
 Use the source file and one-based record number to check the underlying data.
 The app keeps these datasets separate from exact workflow evidence.
+See [third-party notices](tools/NOTICES.txt) and the [local release guide](PUBLISHING.md).
 
 | Source | Files and interpretation | Terms |
 | --- | --- | --- |

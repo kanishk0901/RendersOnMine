@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RendersOnMine</title>
+<style>{{style.css}}</style>
+</head><body>
+<header><div class="shell bar">
+<button class="brand plain" data-tab="check" aria-label="RendersOnMine home"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#db4e20"/><path fill="white" d="M6 27 14 8H24Q32 9 28 17Q27 20 23 21L27 28H20L16 17H21Q24 14 22 13H18L12 27Z"/></svg>RendersOnMine</button>
+<nav aria-label="Main"><button data-tab="check" class="plain active">Check</button><button data-tab="bench" class="plain">Benchmarks</button><button data-tab="system" class="plain">System</button></nav>
+<button class="plain muted" id="advanced" title="Open the detailed workflow and run editor">Advanced <i data-icon="external"></i></button>
+</div></header>
+<main class="shell">
+<section id="check" class="view">
+<div class="intro"><div><h1>Can I run it?</h1><p>Check a ComfyUI workflow against your hardware.</p></div></div>
+<div class="columns">
+<div id="workspace">
+<div id="drop" class="drop">
+<div class="folder" aria-hidden="true">
+<svg viewBox="0 0 100 80"><path d="M13 66V20Q13 15 18 15H38L46 23H80Q85 23 85 29V66Z" fill="#ac3919"/>
+<g class="sheet"><rect x="28" y="7" width="49" height="53" rx="5" fill="white" stroke="#bda78f" stroke-width="1.5" transform="rotate(9 52 34)"/><path d="m40 24 10 2 7-6 8 1m-15 5 3 8" fill="none" stroke="#38362f" stroke-width="2.3"/><g fill="#373630"><circle cx="40" cy="24" r="3"/><circle cx="65" cy="21" r="3"/><circle cx="53" cy="34" r="3"/></g></g>
+<path d="M9 34Q8 29 14 29H37L45 35H88Q93 35 92 40L87 65Q86 70 81 70H19Q14 70 14 65Z" fill="#ee6532"/><path d="M44 53H57M50.5 46.5V59.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+</div>
+<h2>Drop a workflow here</h2><p>ComfyUI editor JSON · up to 8 MB</p>
+<button class="primary" id="choose"><i data-icon="upload"></i>Choose file</button>
+</div>
+</div>
+<aside class="device"><div class="line"><h2>Your system</h2><button class="plain link" data-tab="system">Review <i data-icon="right"></i></button></div>
+<div class="hardware">{{device.svg}}<div id="gpu" aria-live="polite">Detecting graphics…</div></div>
+<div id="specs" class="specs"></div></aside>
+</div>
+<section class="models"><div class="line"><h2>Try a model</h2><button id="allModels" class="plain link">All models <i data-icon="right"></i></button></div>
+<div id="tiles"></div></section>
+</section>
+<section id="bench" hidden class="view">
+<div class="intro"><div><h1>Benchmarks</h1><p id="subtitle"></p></div></div>
+<div class="tools"><label class="search"><i data-icon="search"></i><input id="query" placeholder="Search GPU, model, precision or error" aria-label="Search benchmarks" type="search" maxlength="150"></label>
+<select id="filter" aria-label="Record type"><option value="">All records</option><option value="new">New in 0.2</option><option value="memory">VRAM measured</option><option value="fail">Failures &amp; incomplete</option><option value="community">Community posts</option></select>
+<label class="toggle"><input type="checkbox" id="omit"> Hide stress repeats</label></div>
+<div class="line pages"><span id="count" role="status"></span><div><button id="prev" class="secondary" aria-label="Previous page">←</button> <button id="next" class="secondary" aria-label="Next page">→</button></div></div>
+<div class="table"><div class="record head"><span>GPU</span><span>Model</span><span>Outcome</span><span>Time</span><span>Peak</span><span></span></div><div id="rows"></div></div>
+</section>
+<section id="system" class="view" hidden>
+<div class="intro"><div><h1>System</h1><p>Choose a GPU or try a different configuration for this session.</p></div><button class="secondary" id="scan"><i data-icon="refresh"></i> Detect again</button></div>
+<div id="profile"></div>
+</section>
+<footer><span><i data-icon="lock"></i> Local only</span><span>RendersOnMine &nbsp; / &nbsp; v{{version}}</span></footer>
+</main>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<dialog id="dialog"><div id="content"></div></dialog>
+<div id="toast" role="alert" hidden></div>
+<script>{{app.js}}</script>
+</body></html>

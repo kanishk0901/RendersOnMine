@@ -108,6 +108,9 @@ def main():
     parser.add_argument("--catalog", nargs="?", const="", metavar="QUERY",
                         help="browse bundled public benchmarks, e.g. --catalog \"5060 wan\"")
     parser.add_argument("--desktop", action="store_true", help="open the offline desktop app")
+    parser.add_argument("--advanced", action="store_true", help="open the detailed evidence editor")
+    parser.add_argument("--system", action="store_true", help="show local hardware as JSON")
+    parser.add_argument("--check", metavar="MODEL", nargs="?", const="", help="estimate fit for a model or workflow")
     parser.add_argument("--target", help="hardware and runtime configuration JSON")
     parser.add_argument("--runs", action="append", default=[], help="reviewed JSON array (repeatable)")
     parser.add_argument("--benchmark", action="append", default=[],
@@ -119,11 +122,46 @@ def main():
                         help="print a blank JSON form for this workflow")
     args = parser.parse_args()
     try:
-        if args.desktop:
+        if args.system or args.check is not None:
+            from .hardware import detect
+            from .fit import estimate, workflow_request, family, MODELS
+            if any((args.desktop, args.advanced, args.catalog is not None, args.target,
+                    args.runs, args.benchmark, args.card, args.template)):
+                parser.error("use --system or --check separately")
+            if args.system and (args.check is not None or args.workflow):
+                parser.error("use --system by itself")
+            system = detect()
+            if args.system:
+                print(json.dumps(system, indent=2))
+                return
+            if args.workflow and args.check:
+                parser.error("choose a workflow or a model")
+            if args.workflow:
+                request = workflow_request(args.workflow.read_text(encoding="utf-8-sig"))
+            elif args.check:
+                request = dict(model=family(args.check) or args.check)
+            else:
+                parser.error("provide a workflow before --check or a model after it: "+", ".join(MODELS))
+            gpu = next(iter(system["gpus"]), {})
+            report = estimate(request, dict(gpu, ram=system["ram"]))
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print("Estimate:", report["title"], "|", gpu.get("name", "GPU unknown"))
+                print(report["reason"], *report["notes"], sep="\n")
+            return
+        if args.desktop or args.advanced:
             if any((args.workflow, args.target, args.runs, args.benchmark, args.template,
-                    args.json, args.card, args.catalog is not None)):
-                parser.error("use --desktop by itself")
-            from .desktop import launch
+                    args.json, args.card, args.catalog is not None, args.desktop and args.advanced)):
+                parser.error("use --desktop or --advanced by itself")
+            if args.advanced:
+                from .desktop import launch
+            else:
+                from .studio import launch
+                try:
+                    import webview
+                except ImportError:
+                    parser.error("install the desktop extra with pip install 'rendersonmine[desktop]'")
             launch()
             return
         if args.catalog is not None:

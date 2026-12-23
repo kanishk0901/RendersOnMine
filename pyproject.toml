@@ -5,11 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "rendersonmine"
 dynamic = ["version"]
-description = "Inspect ComfyUI workflows offline and compare recorded GPU settings, timings and VRAM peaks. Standalone build and testing limited to Windows x64."
+description = "Estimate ComfyUI workflow fit on your GPU and search offline benchmarks. Desktop build and testing cover Windows x64."
 readme = "README.md"
 requires-python = ">=3.12"
 keywords = ["comfyui", "gpu", "vram", "benchmark", "workflow"]
 dependencies = []
+
+[project.optional-dependencies]
+desktop = ["pywebview==6.2.1"]
 
 [project.urls]
 Repository = "https://github.com/kanishk0901/RendersOnMine"
@@ -19,7 +22,7 @@ Issues = "https://github.com/kanishk0901/RendersOnMine/issues"
 rendersonmine = "rendersonmine.__main__:main"
 
 [project.gui-scripts]
-rendersonmine-desktop = "rendersonmine.desktop:launch"
+rendersonmine-desktop = "rendersonmine.studio:launch"
 
 [tool.hatch.version]
 path = "rendersonmine/__init__.py"
@@ -31,6 +34,7 @@ packages = ["rendersonmine"]
 "benchmarks" = "rendersonmine/benchmarks"
 "tests/fixtures" = "rendersonmine/fixtures"
 "README.md" = "rendersonmine/README.md"
+"tools/NOTICES.txt" = "rendersonmine/NOTICES.txt"
 
 [tool.hatch.build.targets.sdist]
-include = ["/rendersonmine", "/benchmarks", "/tests", "/README.md", "/RendersOnMine.cmd", "/windows_app.py", "/pyproject.toml"]
+include = ["/rendersonmine", "/benchmarks", "/tests", "/README.md", "/RendersOnMine-demo.png", "/RendersOnMine.cmd", "/windows_app.py", "/pyproject.toml", "/tools", "/CHANGELOG.md", "/PUBLISHING.md"]
